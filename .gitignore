@@ -17,5 +17,7 @@ Thumbs.db
 documentacao/resultados/
 runs/
 
-# Os pesos em modelos/ podem ser versionados quando necessario.
-# Para pesos grandes, preferir Git LFS e evitar ultrapassar limites do GitHub.
+# Pesos e saídas de treino ficam fora do Git
+*.pt
+modelos/treino-epis*/
+modelos/avaliacao-*/
