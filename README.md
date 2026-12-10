@@ -2,12 +2,24 @@
 
 Projeto de iniciação científica do **IFCE Campus Maranguape (2026–2027)**. O objetivo é estudar Visão Computacional e desenvolver um detector automático de Equipamentos de Proteção Individual (EPIs), com demonstração futura no Raspberry Pi.
 
+## Protótipo v0.1.0
+
+Primeira versão de pesquisa com OpenCV e YOLO26n: treina em uma exportação anotada de EPIs, mostra detecções por webcam, imagem ou vídeo e avalia o modelo em um conjunto separado. O protótipo original e o comparador de FPS continuam disponíveis.
+
+- [Guia de instalação, execução e treino](documentacao/prototipo-v0.1.0/GUIA.md)
+- [Resultados do primeiro modelo](documentacao/prototipo-v0.1.0/RESULTADOS.md)
+
+Os pesos treinados e os datasets não fazem parte desta branch. Use o `best.pt` do pacote entregue separadamente ou gere os pesos pelo guia. A execução no Raspberry Pi ainda não foi testada.
+
 ## Estrutura
 
 ```text
 detector-de-EPIs/
 ├── codigo/
-│   ├── testar_yolo.py       # Teste atual de YOLO e desempenho
+│   ├── detectar_epis.py     # Inferência com pesos treinados
+│   ├── treinar_epis.py      # Auditoria, treino e avaliação
+│   ├── limpar_dataset.py    # Cópia local sem duplicatas exatas
+│   ├── testar_yolo.py       # Teste de YOLO e desempenho
 │   └── vinicius_yolov8.py   # Protótipo original do antigo bolsista
 ├── manutencao/              # Ferramentas de suporte ao repositório
 │   └── publicar_datasets.sh
